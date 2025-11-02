@@ -1,179 +1,152 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formulir Pendaftaran Komunitas Teknologi</title>
   <style>
-    /* --- Tampilan Umum --- */
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      font-family: Arial, sans-serif;
+      background-color: #e9f0f7;
       margin: 0;
       padding: 0;
-      color: #333;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-
-    /* --- Kotak Form --- */
-    .form-container {
-      background: #fff;
-      padding: 30px 40px;
-      border-radius: 15px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      width: 400px;
-      animation: fadeIn 1s ease-in-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-20px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     h1 {
       text-align: center;
       color: #2c3e50;
-      margin-bottom: 20px;
+      margin-top: 30px;
+    }
+
+    form {
+      width: 80%;
+      max-width: 500px;
+      margin: 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
     }
 
     fieldset {
-      border: 2px solid #5b86e5;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 20px;
+      border: 1px solid #5b86e5;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
     }
 
     legend {
       font-weight: bold;
       color: #5b86e5;
-      padding: 0 10px;
     }
 
     label {
       display: block;
-      margin-bottom: 6px;
       margin-top: 10px;
-      font-weight: 500;
     }
 
-    input, select, textarea {
+    input[type=text],
+    input[type=email],
+    input[type=password],
+    input[type=number],
+    input[type=date],
+    input[type=tel],
+    input[type=url],
+    input[type=file] {
       width: 100%;
       padding: 8px;
-      border-radius: 6px;
+      margin-top: 5px;
       border: 1px solid #ccc;
-      box-sizing: border-box;
-      transition: 0.3s;
+      border-radius: 5px;
     }
 
-    input:focus {
-      border-color: #5b86e5;
-      outline: none;
-      box-shadow: 0 0 5px rgba(91, 134, 229, 0.5);
+    .gender, .minat {
+      margin-top: 5px;
     }
 
-    .gender, .interests {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+    .button-container {
+      text-align: center;
+      margin-top: 20px;
     }
 
     button {
-      width: 48%;
-      padding: 10px;
+      padding: 10px 20px;
+      margin: 5px;
       border: none;
-      border-radius: 8px;
+      border-radius: 5px;
       cursor: pointer;
       font-weight: bold;
-      transition: 0.3s;
     }
 
-    .submit-btn {
-      background: #5b86e5;
+    .submit {
+      background-color: #5b86e5;
       color: white;
     }
 
-    .reset-btn {
-      background: #f44336;
+    .reset {
+      background-color: #f44336;
       color: white;
-    }
-
-    .submit-btn:hover {
-      background: #36d1dc;
-    }
-
-    .reset-btn:hover {
-      background: #d32f2f;
-    }
-
-    .btn-container {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 20px;
     }
   </style>
 </head>
 <body>
 
-  <div class="form-container">
-    <h1>Formulir Pendaftaran Komunitas Teknologi</h1>
-    <!-- Form dimulai -->
-    <form action="submit.html" method="post" enctype="multipart/form-data" autocomplete="on">
-      <fieldset>
-        <legend>Data Pribadi</legend>
+  <h1>Formulir Pendaftaran Komunitas Teknologi</h1>
 
-        <label for="nama">Nama Lengkap:</label>
-        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+  <form action="submit.html" method="post" enctype="multipart/form-data" autocomplete="on">
 
-        <label for="email">Alamat Email:</label>
-        <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+    <fieldset>
+      <legend>Data Pribadi</legend>
 
-        <label for="password">Kata Sandi:</label>
-        <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" pattern=".{8,}" required>
+      <label>Nama Lengkap:</label>
+      <input type="text" name="nama" placeholder="Masukkan nama lengkap" required>
 
-        <label for="usia">Usia:</label>
-        <input type="number" id="usia" name="usia" min="15" max="100" placeholder="Masukkan usia Anda" required>
+      <label>Alamat Email:</label>
+      <input type="email" name="email" placeholder="contoh@email.com" required>
 
-        <label for="tgl">Tanggal Lahir:</label>
-        <input type="date" id="tgl" name="tgl" required>
+      <label>Kata Sandi:</label>
+      <input type="password" name="password" placeholder="Minimal 8 karakter" pattern=".{8,}" required>
 
-        <label>Jenis Kelamin:</label>
-        <div class="gender">
-          <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
-          <label><input type="radio" name="gender" value="Perempuan" required> Perempuan</label>
-        </div>
-      </fieldset>
+      <label>Usia:</label>
+      <input type="number" name="usia" min="15" max="100" required>
 
-      <fieldset>
-        <legend>Informasi Tambahan</legend>
+      <label>Tanggal Lahir:</label>
+      <input type="date" name="tgl" required>
 
-        <label>Minat:</label>
-        <div class="interests">
-          <label><input type="checkbox" name="minat" value="AI"> AI</label>
-          <label><input type="checkbox" name="minat" value="Web"> Web</label>
-          <label><input type="checkbox" name="minat" value="IoT"> IoT</label>
-          <label><input type="checkbox" name="minat" value="Game"> Game</label>
-        </div>
-
-        <label for="tel">Nomor Telepon:</label>
-        <input type="tel" id="tel" name="tel" placeholder="0812-3456-7890" pattern="[0-9]{10,13}" required>
-
-        <label for="url">Link Portofolio:</label>
-        <input type="url" id="url" name="url" placeholder="https://contoh.com" autocomplete="off">
-
-        <label for="foto">Upload Foto Profil:</label>
-        <input type="file" id="foto" name="foto" accept="image/*" required>
-      </fieldset>
-
-      <div class="btn-container">
-        <button type="reset" class="reset-btn">Reset</button>
-        <button type="submit" class="submit-btn">Kirim</button>
+      <label>Jenis Kelamin:</label>
+      <div class="gender">
+        <input type="radio" name="gender" value="Laki-laki" required> Laki-laki
+        <input type="radio" name="gender" value="Perempuan" required> Perempuan
       </div>
-    </form>
-    <!-- Form berakhir -->
-  </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Informasi Tambahan</legend>
+
+      <label>Minat:</label>
+      <div class="minat">
+        <input type="checkbox" name="minat" value="AI"> AI
+        <input type="checkbox" name="minat" value="Web"> Web
+        <input type="checkbox" name="minat" value="IoT"> IoT
+        <input type="checkbox" name="minat" value="Game"> Game
+      </div>
+
+      <label>Nomor Telepon:</label>
+      <input type="tel" name="tel" placeholder="081234567890" pattern="[0-9]{10,13}" required>
+
+      <label>Link Portofolio:</label>
+      <input type="url" name="url" placeholder="https://contoh.com">
+
+      <label>Upload Foto Profil:</label>
+      <input type="file" name="foto" accept="image/*" required>
+    </fieldset>
+
+    <div class="button-container">
+      <button type="reset" class="reset">Reset</button>
+      <button type="submit" class="submit">Kirim</button>
+    </div>
+
+  </form>
 
 </body>
 </html>
